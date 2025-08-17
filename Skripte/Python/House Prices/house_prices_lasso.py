@@ -1,9 +1,7 @@
 ## Erster Versuch im Kaggle house price Wettbewerb. 
 ## Benutzung von Lasso mit allen Variablen.
-## Score: 17400.00455 
+## Score: 17245.47240 
 ## Im nächsten Schritt werden Variablen angepasst und Variablen gestrichen. eventuell sogar ein anderes Modell getestet.
-
-
 
 import pandas as pd
 import numpy as np
@@ -99,7 +97,6 @@ ordinal_variables = [
 
 # Vorgehen: Alle strings in ints umwandeln und dann können wir eine Rangordnung schaffen.
 
-x[ordinal_variables]
 from sklearn.preprocessing import OrdinalEncoder
 
 categories = [
@@ -152,16 +149,16 @@ x_train,x_test,y_train,y_test = train_test_split(x,y,test_size=0.5,random_state=
 reg = Lasso()
 reg.fit(x_train,y_train)
 
-score = reg.score(x_test,y_test)
+# score = reg.score(x_test,y_test)
 
 from sklearn.model_selection import GridSearchCV
 
-param = {"alpha": [0,1,3,10,100,150,170,200]}
+param = {"alpha": [x for x in range(1,20)]}
 lasso_cv = GridSearchCV(reg,param_grid= param)
 
 lasso_cv.fit(x_train,y_train)
-
-lasso_cv.best_estimator_ # alpha von 100 scheint ein guter fit zu sein
+lasso_cv.score(x_test,y_test)
+lasso_cv.best_estimator_ # alpha von 200 scheint ein guter fit zu sein aber 
 
 
 # wir berechnen jetzt den mse zwischen trainings und test daten um sicherzugehen. gleichzeitig schauen wir uns den r2 score an 
@@ -169,19 +166,18 @@ lasso_cv.best_estimator_ # alpha von 100 scheint ein guter fit zu sein
 from sklearn.metrics import r2_score
 from sklearn.metrics import mean_squared_error
 
-reg = Lasso(alpha= 200)
+reg = Lasso(alpha= 20)
 reg.fit(x_train,y_train)
+y_pred = reg.predict(x_test) 
 
-y_pred = reg.predict(x_test) #logarithmiert
+r2_score(y_test,y_pred) 
+mse = mean_squared_error(y_test,y_pred) 
 
-r2_score(y_test,y_pred) #0.8329895605425479
-mse = mean_squared_error(y_test,y_pred) # 868155818.9978566
-
-sum((y_test - y_pred)**2)/len(y_test) #868155818.9978567
+sum((y_test - y_pred)**2)/len(y_test) 
 
 
 from math import sqrt
-sqrt(mse) #29464.48402734819
+sqrt(mse) 
 
 
 
@@ -203,7 +199,6 @@ object_cols = test_x.select_dtypes(include='object').columns
 
 test_x = pd.get_dummies(test_x,columns=object_cols)
 
-
 reg.fit(x,y)
 
 train_cols = x.columns
@@ -211,10 +206,8 @@ test_x = test_x.reindex(columns = train_cols, fill_value=0)
 prediction = reg.predict(test_x)
 
 prediction
-
-
 submission = pd.DataFrame(test["Id"])
 
 submission["SalePrice"] = prediction
 
-submission.to_csv("./abgabe_1.0.csv",index=False)
+submission.to_csv("./abgabe_2.0.csv",index=False)
