@@ -1,0 +1,117 @@
+Variablen die ich Nutzen werde für bessere Home Prices.
+Für genauere Infos der Variablen bitte in Daten/data_description schauen
+
+
+Dummy-Variablen:
+
+1. 	MSSubClass
+2. 	MSZoning
+3. 	Lotconfig
+4. 	Neighborhood
+5. 	Condition1
+6. 	Condition2
+7. 	BldgType
+8. 	HouseStyle
+9. 	Exterior1st
+10. 	Exterior2nd
+11. 	Foundation
+12. 	CentralAir
+13.	Electrical
+14. 	SaleType
+15. 	SaleCondition
+
+
+Ordinal:
+
+16. 	LotShape 	(Reg > IR1 > IR2 > IR3)
+17. 	LandContour	(Lvl > Bnk > HLS > Low)
+18.	Utilities 	(AllPub > NoSewr > NoSeWa > ELO)
+19.	LandSlope 	(Gtl > Mod > Sev)
+20. 	BsmtExposure 	(Gd > Av > Mn > No > NA)
+21.	BsmtFinType1 	(GLQ > ALQ > BLQ > Rec > LwQ > Unf > NA)
+22.	BsmtFinType2 	(GLQ > ALQ > BLQ > Rec > LwQ > Unf > NA)
+23. 	HeatingQC 	(Ex > Gd > TA > Fa > Po)
+24.	KitchenQual 	(Ex > Gd > TA > Fa > Po)
+25. 	Functional 	(Typ > Min1 > Min2 > Mod > Maj1 > Maj2> Sev > Sal)
+26. 	FireplaceQu 	(Ex > Gd > TA > Fa > Po > NA)
+27.	GarageFinish 	(Fin > RFn > Unf > NA)
+28. 	GarageQual 	(Ex > Gd > TA > Fa > Po > NA)
+29.	GarageCond 	(Ex > Gd > TA > Fa > Po > NA)
+30. 	PavedDrive 	(Y > P > N)
+31.	PoolQC 		(Ex > Gd > TA > Fa > NA)
+32. 	Fence 		(GdPry > GdWo > MnPrv > MnWw > NA)
+
+
+Neue Variablen:
+
+33. 	Street_Alley: 
+			2	1		3     2     1
+		Street (Pave > Grvl) * Alley (Pave > Grvl > NA)
+
+34. 	Overall_Qual_x_Cond:
+		OverallQUal * OverallCond
+
+35. 	Roof 
+		RoofStyle + "_" + RoofMatl (Dummy)
+
+36. 	MasVnrArea_x_Type 
+		MasVnrArea * MasVnrType (Dummy)
+
+37. 	Exter_Qual_x_Cond 
+		ExterQual * ExterCond
+		
+38. 	Bsmt_Qual_x_Cond
+		BsmtQual * BsmtCond
+
+39. 	Bsmt1_qual_area 
+		BsmtFinType1( if != Unf or NA) * BsmtFinSF1
+
+40. 	Bsmt2_qual_area 
+		BsmtFinType2 ( if != Unf or NA) * BsmtFinSF2 
+
+41. 	Total_living_SF
+		TotalBsmtSF + GrLivArea
+
+42.	Heatin
+		Heating*HeatingQC
+
+43.	high_quality_floor
+		(1stFlrSF + 2ndFlrSF) / LowQualFinSF
+
+44. 	Total_rooms
+		TotRmsAbvGrd + Bedroom + Kitchen
+
+45. 	Total_baths
+		Halfbaths / 2 + FullBath + BsmtHalfBath / 2 + BsmtFullBath
+
+46. 	Kitchen_x_Qual
+		Kitchen * KitchenQual
+
+47.	Fireplaces_x_Qual
+		Fireplaces * Qual
+
+48. 	Garage_Qual_x_Cond
+		GarageQual * GarageCond
+		
+49. 	Poolarea_Qual
+		PoolArea * PoolQuality
+
+50. 	YrSold_lastrenovtion
+		YrSold - YearBuilt
+
+51. 	last_renovation 
+		YearRemodAdd - YearBuilt
+
+
+
+Unveränderte Variablen die übernommen werden:
+
+52. 	LotFrontage
+53. 	LotArea
+54. 	YearBuilt
+55. 	WoodDeckSF
+56. 	OpenPorchSF
+57. 	EnclodesPorch
+58. 	3SsnPorch
+59. 	ScreenPorch
+60. 	MiscValue
