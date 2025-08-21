@@ -1,12 +1,15 @@
 ######
 # Nun geht es an die Verbesserungen der Daten aus dem House Prices Datensatz.
-# Meine Überlegungen können aus dem Text file  "Variablen_house_prices.txt" entnommen werden 
-
+# Meine Überlegungen können aus dem Text file  "Variablen_house_prices.txt" entnommen werden. 
+# Allerdings habe ich noch beim bearbeiten einige Variablen wieder gestrichen
+# Next step: Mehr Variablen wieder hinzufügen aus dem Base-Pool um noch präziser zu sein.
 
 # RandomForrestRegressor Score: 15814.06636
-
-# Next step: Mehr Variablen wieder hinzufügen aus dem Base-Pool um noch präziser zu sein.
 # Aktueller Rang 506 von 6037
+
+# Das modell performt jedoch nicht sonderlich stark im rmse contest auf Kaggle. 
+# Dort ist bislang der Gradientboost ohne sonderliche anpassung der Variablen am erfolgreichsten
+
 
 
 import pandas as pd
