@@ -2,7 +2,7 @@
 
 ## Über das Projekt
 Dieses Projekt ist ursprünglich während meiner Klausurvorbereitung für **Finanz- und Versicherungsökonomik** entstanden.  
-Da an der HHU hauptsächlich mit *R* gearbeitet wird, habe ich mich entschieden, ein eigenes Projekt in **Python** umzusetzen.  
+Da an der HHU hauptsächlich mit *R* im Studiengang VWL gearbeitet wird, habe ich mich entschieden, ein eigenes Projekt in **Python** umzusetzen.  
 
 Die Idee: Mit **FastAPI** lassen sich nicht nur Daten, sondern auch Modelle für Prognosen und Simulationen bereitstellen.  
 So können Kunden direkt selbst Modelle nutzen, ohne viel Rücksprache, und bekommen die gleichen Ergebnisse wie ich.  
@@ -80,7 +80,7 @@ So können Kunden direkt selbst Modelle nutzen, ohne viel Rücksprache, und beko
 ## Fazit & Ausblick
 - Gelungenes Projekt zur Verbindung von **Finanzmathematik** und **APIs**.  
 - Erstes Gefühl für eine richtige **Pipeline**.  
-- Frontend ist noch rudimentär – mögliche Erweiterungen:  
+- Frontend ist noch sehr rudimentär – mögliche Erweiterungen:  
   - Visualisierungen der Ergebnisse direkt über die API zurückgeben  
   - Erweiterung um Fama-French 3- oder 5-Faktorenmodell  
 
@@ -89,7 +89,9 @@ So können Kunden direkt selbst Modelle nutzen, ohne viel Rücksprache, und beko
 ## Technologien
 - **Python 3.12**  
 - **FastAPI**  
-- **Pydantic**  
+- **Pydantic** 
+- **Uvicorn** 
 - **Pandas / NumPy**  
 - **Statsmodels**  
-- **Uvicorn**
+- **Math**
+- **Qpsolvers**
